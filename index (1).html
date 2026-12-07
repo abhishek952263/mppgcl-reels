@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#05060c" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAYAAABS3GwHAAAFFElEQVR42u3dwW0TQRSA4cRKOJEDDSBRBBJ10Ap1pJXUgUQRSDSQQ44c4ASKwPbO7Lx5O7vz/acoBwi7/+/3Jjb27f2bt79ugEk5uQQQACAAQACAAAABAAIABAAclrs9/tA/n7+6c4Ny/+7Trn7e29GfCSa7KKYLgPRimDIA4gthygCIL4QpA1gr/sP7z8wZlJcfT7sKYZMAasUn/DxBZIeQHkCp/KSfN4bMCNICID5GDCElgBL5iS+ELSLoHsCS/MTHUgg9I+gawDX5iY+aEHpF0C2ALPm/f/zCnI358O1xtxF0CaCn/IQ/fhCZEYQHcEn+FvFJP2cMl0KIjCA0gGj5S8SPHL+4Ge4+9Y4gLIBI+a9dUMLvO4g1969nBCEBZMhP/OOEMFIEdyNfLNIfZ/9/fX//fD3C/W3+P8ERj/7kn/MwXPPLjUs+tb6UvmkF6iE/8edbjWruefQqFP6uEORH7TSImATpK1Dr6CG/CNZGEOlj6AQorZP8aIkgcgqcMmsjP3pOgjVehk2AkirJj6gIoqbAKaOykn80RBBBrZ8hE6D20Z/8WIogawqcetYVdcLHnKz1psbT5glQW6FHf0T60ToFTpkVkx89VqGUALx9IfZEqa9NE2Bp/Nj9kXEWaFmD0j4hxvqDEX3xEUmYmm4BOPxiD4fhogDOHSi8sRVG4pyPJQdhKxCsQIAA7P+Y8BxgAsAEAAQACAAQACAAQACAAAABAAIABAAIABDAlCx9qjkEMEUEQhCAEEQgABGYBgKAEAQAa5EAYBoIAEIQAKxFAoBpIAAIQQCwFgkApoEAIAQBwFokAJgGAoAQBABrkQBgGggApoEAYBoIAEIQAKxFAoBpIAAIQQCwFgkApoEAIAQBwFokAJgGAoAQBABrkQBgGggAQhAArEUCgGlwjTu3G//y8P6zCQDymwAgvgBAfAGA+M4AIL8JAOILAMS3AoH8JgCILwAQ3woE8psAIL4AQHwBgPjOACC/CQDiCwDEtwKB/CYAiC8AEF8AIL4zAPldBBOA+BAA8WEFIj9MAOJDAMSHFYj8MAGIDwEQHwIgPpwByA8TgPgwAcgPAQACAAQACAAQACAAQACAAAABAAIABAAIABAABNCBD98e/379/eMXVxmree3Pa69MAEAAQEIA9+8+/fe9lx9Prh6G4ZyP57xNmwDOARh9/7cCwQq0Rc3AKL40BbB0Dug1tjAXSx61nEeLAyg5UACjUOrrKbNeaxBGOfyGBVA7fkSASD9afx1fFcDaNchZAJne1HgasgKVVGgVQvTqE/Fk7KlnXVYhZPtQ62fYIbh2CogAlzzIevRfHUDLFBABWuWP9DL016ClVYoALfJHvhDzlFmbCNDjkb/Fx/AnwmrqFAH5a+WPfhn+7f2bt79a/oCfz1/Pfr/mgyTOie+5g+OLHyV/yzbSPAEu/eUtk8A0IH+G/Dc3A31G2J+L8fpCZb4mBDnSj3Yvm1egyFWo5NFfCPsVf+396/XoHxpAdASla5Agxha+9T71lD88gB4ROA/sm5YHqN7ydwngWgStIYjh+NJfEz9a/m4B9I5AEMcSfiv5uwaQGQGOQbb83QNYikAIWBK/p/wpAZREIATibyF/WgClEQiB+JnypwYgBIwk/mYB1EQghnmk30L+zQJYG4Igjif8VuIPEUBrCNg/W7/j4BABCIH4AhAC8QUgBtILQBRkFwCQgY9IggAAAQACAAQACAAQAHBwfgOz7M47XJvKxgAAAABJRU5ErkJggg==" />
+  <title>MPPGCL JE HD Video Reels Studio</title>
+  <style>
+    :root {
+      --font-scale: 1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: #05060c;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    /* Top Bar */
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      background: linear-gradient(to bottom, rgba(5,6,12,0.99) 76%, transparent);
+      padding: 8px 10px 10px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 4px;
+      overflow-x: auto;
+    }
+    .top-row::-webkit-scrollbar { display: none; }
+    .brand {
+      font-size: 14px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .hd-badge {
+      background: linear-gradient(45deg, #00f5d4, #ec4899);
+      color: #fff;
+      font-size: 10px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+    }
+    .top-controls { display: flex; gap: 5px; align-items: center; }
+    .pill {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.24);
+      color: #fff;
+      padding: 5px 9px;
+      border-radius: 12px;
+      font-size: 11.5px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active { background: #00f5d4; color: #000; border-color: #00f5d4; }
+    .pill.syllabus-btn { background: linear-gradient(45deg, #7c3aed, #2563eb); border: none; }
+    .pill.install-btn { background: linear-gradient(45deg, #ec4899, #f43f5e); border: none; display: none; }
+
+    /* Subject Filter Chips */
+    .chips {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 11px;
+      border-radius: 14px;
+      background: rgba(255,255,255,0.1);
+      color: #e2e8f0;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: rgba(0, 245, 212, 0.2);
+      border-color: #00f5d4;
+      color: #00f5d4;
+    }
+
+    /* Vertical Snap Feed */
+    .feed {
+      height: 100dvh;
+      width: 100vw;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    .feed::-webkit-scrollbar { display: none; }
+
+    .reel {
+      position: relative;
+      height: 100dvh;
+      width: 100vw;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: #060811;
+      overflow: hidden;
+    }
+
+    /* HD Multi-Character Video Stage */
+    .video-box {
+      position: absolute;
+      top: 72px;
+      left: 8px;
+      right: 8px;
+      height: 36%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #090d1c;
+      border: 1.5px solid rgba(56, 189, 248, 0.35);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.8);
+      z-index: 10;
+    }
+    .video-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hud-top {
+      position: absolute;
+      top: 7px; left: 8px; right: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .live-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      background: rgba(0,0,0,0.74);
+      padding: 3px 8px;
+      border-radius: 8px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+    .live-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+
+    /* Large Readable Video Subtitle */
+    .dialogue-caption {
+      position: absolute;
+      bottom: 8px;
+      left: 7px;
+      right: 7px;
+      background: rgba(4, 7, 16, 0.90);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.18);
+      padding: 7px 10px;
+      border-radius: 10px;
+      font-size: calc(14.5px * var(--font-scale));
+      font-weight: 800;
+      line-height: 1.38;
+      color: #ffffff;
+      pointer-events: none;
+    }
+
+    .prog-track {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.22);
+    }
+    .prog-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ec4899, #00f5d4);
+    }
+    .paused-overlay {
+      position: absolute;
+      top: 40%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.82);
+      padding: 9px 18px;
+      border-radius: 24px;
+      font-size: 15px;
+      font-weight: 800;
+      display: none;
+    }
+    .video-box.paused .paused-overlay { display: block; }
+
+    /* LARGE FONT BILINGUAL STUDY PANEL */
+    .notes-area {
+      position: absolute;
+      top: calc(72px + 36% + 8px);
+      bottom: 36px;
+      left: 10px;
+      right: 56px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding-right: 4px;
+      z-index: 15;
+    }
+    .notes-area::-webkit-scrollbar { display: none; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .b-cat { background: #7c3aed; color: #fff; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+    .b-ep { background: rgba(0, 245, 212, 0.18); color: #00f5d4; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+    .b-pyq { background: rgba(245, 158, 11, 0.22); border: 1px solid rgba(245, 158, 11, 0.5); color: #fde047; font-size: 11.5px; font-weight: 800; padding: 3px 9px; border-radius: 6px; }
+
+    .title-txt {
+      font-size: calc(19.5px * var(--font-scale));
+      font-weight: 900;
+      line-height: 1.32;
+      color: #ffffff;
+    }
+    .card-hi {
+      background: #101729;
+      border-left: 4px solid #38bdf8;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: calc(17px * var(--font-scale));
+      line-height: 1.55;
+      color: #f8fafc;
+    }
+    .card-en {
+      background: #0d1322;
+      border-left: 4px solid #c084fc;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: calc(15.5px * var(--font-scale));
+      line-height: 1.5;
+      color: #e2e8f0;
+    }
+    .card-formula {
+      background: rgba(0, 245, 212, 0.1);
+      border: 1.5px solid rgba(0, 245, 212, 0.35);
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 800;
+      color: #6ee7b7;
+      line-height: 1.45;
+    }
+    .card-dark {
+      background: rgba(244, 63, 94, 0.15);
+      border-left: 4px solid #fb7185;
+      padding: 10px 13px;
+      border-radius: 10px;
+      font-size: calc(16px * var(--font-scale));
+      line-height: 1.5;
+      color: #ffe4e6;
+    }
+    .pyq-box {
+      background: #172238;
+      border: 1.5px dashed #60a5fa;
+      color: #bfdbfe;
+      padding: 11px 13px;
+      border-radius: 10px;
+      font-size: calc(16px * var(--font-scale));
+      font-weight: 800;
+      text-align: left;
+      cursor: pointer;
+      line-height: 1.45;
+    }
+    .pyq-ans {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.15);
+      color: #fde047;
+      line-height: 1.5;
+    }
+    .pyq-box.open .pyq-ans { display: block; }
+
+    /* Right Side Reel Action Rail */
+    .side-rail {
+      position: absolute;
+      right: 6px;
+      bottom: 46px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+    .r-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+    .r-circle {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.2);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      font-weight: 800;
+    }
+    .r-circle:active { transform: scale(0.88); }
+    .r-lbl { font-size: 10px; font-weight: 800; color: #e2e8f0; }
+
+    .footer-bar {
+      position: absolute;
+      bottom: 8px; left: 10px; right: 56px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #94a3b8;
+      z-index: 20;
+    }
+
+    .heart-pop {
+      position: absolute;
+      top: 46%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.4);
+      font-size: 80px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease-out;
+      z-index: 50;
+    }
+    .heart-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+
+    /* Full-Screen Modals (Syllabus & History) */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%;
+      height: 88dvh;
+      background: #0d121f;
+      border-radius: 20px 20px 0 0;
+      padding: 16px;
+      overflow-y: auto;
+      border-top: 2px solid #00f5d4;
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      position: sticky;
+      top: 0;
+      background: #0d121f;
+      padding: 6px 0 10px;
+      z-index: 10;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+    .sheet-head h3 { font-size: 18px; color: #00f5d4; }
+
+    .syl-unit {
+      background: #131a2e;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      border-radius: 12px;
+      margin-bottom: 14px;
+      overflow: hidden;
+    }
+    .syl-unit-title {
+      background: #1b2540;
+      padding: 10px 12px;
+      font-size: 15.5px;
+      font-weight: 900;
+      color: #38bdf8;
+    }
+    .syl-topic-row {
+      padding: 11px 12px;
+      border-top: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+    .syl-topic-row:active { background: rgba(0, 245, 212, 0.12); }
+    .syl-topic-name { font-size: 15px; font-weight: 700; color: #f1f5f9; line-height: 1.4; }
+    .watch-pill {
+      background: #00f5d4;
+      color: #000;
+      font-size: 11.5px;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 10px;
+      white-space: nowrap;
+    }
+
+    .h-item {
+      background: #161e34;
+      padding: 12px;
+      border-radius: 12px;
+      margin-bottom: 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-row">
+      <div class="brand">MPPGCL JE <span class="hd-badge">HD • 1000+</span></div>
+      <div class="top-controls">
+        <button class="pill install-btn" id="installBtn" onclick="triggerInstall()">📲 Install</button>
+        <button class="pill syllabus-btn" onclick="openSyllabus()">📖 Full Syllabus</button>
+        <button class="pill" id="voiceBtn" onclick="toggleVoice()">🗣️ Voice: OFF</button>
+        <button class="pill" id="fontBtn" onclick="cycleFontSize()">🔍 A+</button>
+        <button class="pill" onclick="openHistory()">🕒 (<span id="histCount">0</span>)</button>
+      </div>
+    </div>
+    <div class="chips" id="chipBar">
+      <div class="chip selected" data-cat="ALL">All Syllabus (1000+)</div>
+      <div class="chip" data-cat="Power Plant">Power Plant</div>
+      <div class="chip" data-cat="Thermodynamics">Thermodynamics</div>
+      <div class="chip" data-cat="IC, RAC & HT">IC, RAC & HT</div>
+      <div class="chip" data-cat="Fluid & Hydro">Fluid & Hydro</div>
+      <div class="chip" data-cat="EM & SOM">EM & SOM</div>
+      <div class="chip" data-cat="TOM & DOM">TOM & DOM</div>
+      <div class="chip" data-cat="Production">Production & Mat.</div>
+      <div class="chip" data-cat="Metrology & IE">Metrology & IE</div>
+      <div class="chip" data-cat="MP GK & Non-Tech">MP GK & Non-Tech</div>
+    </div>
+  </div>
+
+  <div class="feed" id="feed"></div>
+
+  <!-- COMPLETE OFFICIAL SYLLABUS MODAL -->
+  <div class="modal" id="sylModal" onclick="if(event.target===this)closeSyllabus()">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>📖 MPPGCL JE पूर्ण आधिकारिक सिलेबस</h3>
+        <button class="pill" onclick="closeSyllabus()">✕ बंद करें</button>
+      </div>
+      <div style="background:#172036;padding:11px;border-radius:10px;margin-bottom:12px;font-size:14.5px;line-height:1.5;color:#e2e8f0;">
+        <b>परीक्षा पैटर्न:</b> भाग-A मैकेनिकल (75 प्रश्न / 75 अंक) + भाग-B MP GK, विज्ञान, रीजनिंग एवं गणित (25 प्रश्न / 25 अंक) = <b>कुल 100 अंक (2 घंटे, No Negative Marking)</b>। किसी भी टॉपिक पर टैप करके सीधे उसकी वीडियो रील्स देखें:
+      </div>
+      <div id="syllabusContainer"></div>
+    </div>
+  </div>
+
+  <!-- WATCH HISTORY MODAL -->
+  <div class="modal" id="histModal" onclick="if(event.target===this)closeHistory()">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>🕒 Watch History & Saved Reels</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="pill" onclick="clearHistory()">Clear</button>
+          <button class="pill" onclick="closeHistory()">✕ Close</button>
+        </div>
+      </div>
+      <div id="histList"></div>
+    </div>
+  </div>
+
+  <script src="syllabus_data.js"></script>
+  <script>
+    // Polyfill roundRect for maximum browser compatibility
+    if (typeof CanvasRenderingContext2D !== "undefined" && !CanvasRenderingContext2D.prototype.roundRect) {
+      CanvasRenderingContext2D.prototype.roundRect = function (x, y, w, h, r) {
+        if (w < 2 * r) r = w / 2;
+        if (h < 2 * r) r = h / 2;
+        this.beginPath();
+        this.moveTo(x + r, y);
+        this.arcTo(x + w, y, x + w, y + h, r);
+        this.arcTo(x + w, y + h, x, y + h, r);
+        this.arcTo(x, y + h, x, y, r);
+        this.arcTo(x, y, x + w, y, r);
+        this.closePath();
+        return this;
+      };
+    }
+
+    const DATA_POOL = (window.MPPGCL_SYLLABUS && window.MPPGCL_SYLLABUS.length) ? window.MPPGCL_SYLLABUS : [];
+    const SYL_TREE = (window.MPPGCL_OFFICIAL_SYLLABUS_TREE && window.MPPGCL_OFFICIAL_SYLLABUS_TREE.length) ? window.MPPGCL_OFFICIAL_SYLLABUS_TREE : [];
+
+    // 6 Distinct Expressive Characters Metadata
+    const CHARACTERS = {
+      F1: { name: "👩‍🔧 Er. Ananya", color: "#f472b6", pitch: 1.05 },
+      M1: { name: "👨‍🔧 Er. Aarav", color: "#38bdf8", pitch: 0.96 },
+      M2: { name: "🧓 Prof. Sharma Ji", color: "#fbbf24", pitch: 0.90 },
+      M3: { name: "😎 Bunty", color: "#a78bfa", pitch: 1.08 },
+      F2: { name: "👩‍💻 Priya (GK)", color: "#34d399", pitch: 1.07 },
+      B1: { name: "🤖 Robo-JE", color: "#00f5d4", pitch: 0.98 }
+    };
+
+    const EPISODE_MODES = [
+      { badge: "🎬 HD CONCEPT DEEP-DIVE", prefix: "पूर्ण कॉन्सेप्ट विस्तार" },
+      { badge: "⚠️ MPPGCL EXAM TRAP ALERT", prefix: "परीक्षा का सबसे बड़ा जाल" },
+      { badge: "📐 FORMULA & NUMERICAL DRILL", prefix: "महत्वपूर्ण सूत्र एवं न्यूमेरिकल" },
+      { badge: "💀 DARK HUMOUR & MOVIE ROAST", prefix: "देसी अंदाज़ में पक्का याद" },
+      { badge: "🏛️ PAST PAPER (PYQ) BREAKDOWN", prefix: "पुराने पेपर का निचोड़" },
+      { badge: "⚡ 35-SEC RAPID RECALL", prefix: "सुपरफास्ट रिवीजन राउंड" }
+    ];
+
+    let activeFilter = "ALL";
+    let pinnedTopicId = null;
+    let currentReelNum = 1;
+    let totalRendered = 0;
+    let voiceEnabled = false;
+    let isPaused = false;
+    let speed = 1;
+    let videoTime = 0;
+    let fontScaleIdx = 0;
+    const FONT_SCALES = [
+      { val: 1.0, label: "🔍 A+" },
+      { val: 1.16, label: "🔍 A++" },
+      { val: 1.32, label: "🔍 MAX" }
+    ];
+    let historyList = JSON.parse(localStorage.getItem("mppgcl_v4_history") || "[]");
+
+    function cycleFontSize() {
+      fontScaleIdx = (fontScaleIdx + 1) % FONT_SCALES.length;
+      document.documentElement.style.setProperty("--font-scale", FONT_SCALES[fontScaleIdx].val);
+      document.getElementById("fontBtn").textContent = FONT_SCALES[fontScaleIdx].label;
+    }
+
+    function renderSyllabusModal() {
+      const box = document.getElementById("syllabusContainer");
+      if (!SYL_TREE.length) {
+        box.innerHTML = "<p>Syllabus loading...</p>";
+        return;
+      }
+      box.innerHTML = SYL_TREE.map(u => `
+        <div class="syl-unit">
+          <div class="syl-unit-title">${u.unit}</div>
+          ${u.topics.map(t => `
+            <div class="syl-topic-row" onclick="jumpToTopic('${u.cat}', '${t.id}')">
+              <div class="syl-topic-name">• ${t.name}</div>
+              <span class="watch-pill">▶ Reels देखें</span>
+            </div>
+          `).join("")}
+        </div>
+      `).join("");
+    }
+
+    function openSyllabus() {
+      renderSyllabusModal();
+      document.getElementById("sylModal").classList.add("open");
+    }
+    function closeSyllabus() {
+      document.getElementById("sylModal").classList.remove("open");
+    }
+
+    function jumpToTopic(catName, topicId) {
+      closeSyllabus();
+      activeFilter = catName;
+      pinnedTopicId = topicId;
+      document.querySelectorAll(".chip").forEach(c => c.classList.toggle("selected", c.dataset.cat === catName));
+      resetFeed();
+    }
+
+    function getReelItem(num, filter) {
+      let pool = filter === "ALL" ? DATA_POOL : DATA_POOL.filter(x => x.cat === filter);
+      if (!pool.length) pool = DATA_POOL;
+
+      let base;
+      if (num === 1 && pinnedTopicId) {
+        base = DATA_POOL.find(x => x.id === pinnedTopicId) || pool[0];
+      } else {
+        const idx = ((num - 1) * 5 + Math.floor((num - 1) / pool.length)) % pool.length;
+        base = pool[idx];
+      }
+
+      const mode = EPISODE_MODES[(num - 1) % EPISODE_MODES.length];
+      const round = Math.floor((num - 1) / pool.length) + 1;
+
+      return {
+        num,
+        id: base.id,
+        cat: base.cat,
+        scene: base.scene,
+        pyq_tag: base.pyq_tag,
+        modeBadge: mode.badge,
+        title: `#${num} • ${base.title}${round > 1 ? " [Round #" + round + "]" : ""}`,
+        dialogues: base.dialogues,
+        hi: base.hi,
+        en: base.en,
+        formula: base.formula,
+        dark: base.dark,
+        q: base.q,
+        a: base.a
+      };
+    }
+
+    function appendReels(batch = 8) {
+      const feed = document.getElementById("feed");
+      for (let i = 0; i < batch; i++) {
+        totalRendered++;
+        const d = getReelItem(totalRendered, activeFilter);
+        const slide = document.createElement("div");
+        slide.className = "reel";
+        slide.dataset.num = d.num;
+        slide.dataset.scene = d.scene;
+
+        const firstSp = CHARACTERS[d.dialogues[0].sp] || CHARACTERS.F1;
+
+        slide.innerHTML = `
+          <div class="video-box" id="vbox-${d.num}" onclick="togglePlay(this)">
+            <canvas></canvas>
+            <div class="hud-top">
+              <span class="live-tag"><span class="live-dot"></span> HD CAST • ${d.cat}</span>
+              <span class="live-tag" style="color:#00f5d4;" id="clk-${d.num}">0:00 / 0:35</span>
+            </div>
+            <div class="paused-overlay">⏸ PAUSED (Tap to Play)</div>
+            <div class="dialogue-caption" id="cap-${d.num}">
+              <span style="color:${firstSp.color};">${firstSp.name}:</span> ${d.dialogues[0].text}
+            </div>
+            <div class="prog-track"><div class="prog-bar" id="prg-${d.num}"></div></div>
+          </div>
+
+          <div class="heart-pop" id="hrt-${d.num}">❤️</div>
+
+          <div class="notes-area">
+            <div class="badge-row">
+              <span class="b-cat">${d.cat}</span>
+              <span class="b-ep">${d.modeBadge}</span>
+              <span class="b-pyq">🏛️ ${d.pyq_tag}</span>
+            </div>
+            <div class="title-txt">${d.title}</div>
+
+            <div class="card-hi"><b>हिंदी में संपूर्ण व्याख्या:</b> ${d.hi}</div>
+            <div class="card-en"><b>English Exam Note:</b> ${d.en}</div>
+            <div class="card-formula">📐 ${d.formula}</div>
+            <div class="card-dark">💀 ${d.dark}</div>
+
+            <button class="pyq-box" onclick="this.classList.toggle('open')">
+              🎯 ${d.q} (उत्तर देखने के लिए टैप करें 👇)
+              <div class="pyq-ans">✅ ${d.a}</div>
+            </button>
+          </div>
+
+          <div class="side-rail">
+            <div class="r-btn" onclick="likeReel(${d.num}, false)">
+              <div class="r-circle" id="fav-${d.num}">🤍</div>
+              <div class="r-lbl">Save</div>
+            </div>
+            <div class="r-btn" onclick="speakDialogue(${d.num})">
+              <div class="r-circle">🔊</div>
+              <div class="r-lbl">Listen</div>
+            </div>
+            <div class="r-btn" onclick="changeSpeed()">
+              <div class="r-circle spd-txt">${speed}x</div>
+              <div class="r-lbl">Speed</div>
+            </div>
+            <div class="r-btn" onclick="randomReel()">
+              <div class="r-circle">🎲</div>
+              <div class="r-lbl">Random</div>
+            </div>
+          </div>
+
+          <div class="footer-bar">
+            <span>Ananya • Aarav • Sharma Ji • Bunty</span>
+            <span>Reel ${d.num} / 1000+</span>
+          </div>
+        `;
+
+        let lastTap = 0;
+        slide.addEventListener("click", (e) => {
+          if (e.target.closest("button") || e.target.closest(".side-rail")) return;
+          const now = Date.now();
+          if (now - lastTap < 270) likeReel(d.num, true);
+          lastTap = now;
+        });
+
+        feed.appendChild(slide);
+        observer.observe(slide);
+      }
+    }
+
+    function togglePlay(box) {
+      isPaused = !isPaused;
+      box.classList.toggle("paused", isPaused);
+      if (isPaused && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function changeSpeed() {
+      const list = [1, 1.25, 1.5];
+      speed = list[(list.indexOf(speed) + 1) % list.length];
+      document.querySelectorAll(".spd-txt").forEach(el => el.textContent = speed + "x");
+    }
+
+    function likeReel(num, burst) {
+      const ico = document.getElementById(`fav-${num}`);
+      if (ico) ico.textContent = ico.textContent === "🤍" ? "❤️" : "🤍";
+      if (burst) {
+        const h = document.getElementById(`hrt-${num}`);
+        if (h) { h.classList.add("show"); setTimeout(() => h.classList.remove("show"), 550); }
+      }
+      saveHistory(num, true);
+    }
+
+    function saveHistory(num, starred) {
+      const d = getReelItem(num, activeFilter);
+      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      historyList = historyList.filter(x => !(x.num === num && x.cat === activeFilter));
+      historyList.unshift({ num, cat: activeFilter, sub: d.cat, title: d.title, time: t, star: starred });
+      if (historyList.length > 250) historyList.pop();
+      localStorage.setItem("mppgcl_v4_history", JSON.stringify(historyList));
+      document.getElementById("histCount").textContent = historyList.length;
+    }
+
+    function openHistory() {
+      const box = document.getElementById("histList");
+      if (!historyList.length) {
+        box.innerHTML = `<p style="color:#94a3b8;font-size:15px;">अभी तक कोई वीडियो रील नहीं देखी गई है।</p>`;
+      } else {
+        box.innerHTML = historyList.map(h => `
+          <div class="h-item" onclick="jumpTo(${h.num}, '${h.cat}')">
+            <div>
+              <div style="font-size:15px;font-weight:800;">${h.star ? "❤️ " : ""}${h.title}</div>
+              <div style="font-size:12.5px;color:#94a3b8;margin-top:3px;">${h.sub} • ${h.time}</div>
+            </div>
+            <span style="color:#00f5d4;font-size:13px;font-weight:900;">Watch ↗</span>
+          </div>
+        `).join("");
+      }
+      document.getElementById("histModal").classList.add("open");
+    }
+
+    function closeHistory() { document.getElementById("histModal").classList.remove("open"); }
+    function clearHistory() {
+      historyList = [];
+      localStorage.setItem("mppgcl_v4_history", "[]");
+      document.getElementById("histCount").textContent = "0";
+      openHistory();
+    }
+
+    function jumpTo(target, filterCat) {
+      closeHistory();
+      if (filterCat && filterCat !== activeFilter) {
+        activeFilter = filterCat;
+        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("selected", c.dataset.cat === activeFilter));
+        resetFeed();
+      }
+      while (totalRendered < target) appendReels(10);
+      const el = document.querySelector(`.reel[data-num="${target}"]`);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function randomReel() {
+      jumpTo(Math.floor(Math.random() * 1000) + 1, activeFilter);
+    }
+
+    // ==================== NATURAL HUMAN VOICE & PHONETIC PRONUNCIATION ENGINE ====================
+    let preferredHindiVoice = null;
+    function loadBestVoice() {
+      if (!("speechSynthesis" in window)) return;
+      const voices = window.speechSynthesis.getVoices();
+      if (!voices.length) return;
+      preferredHindiVoice =
+        voices.find(v => /Google.*हिन्दी|Google.*Hindi/i.test(v.name)) ||
+        voices.find(v => v.lang === "hi-IN" && /Natural|Neural|Swara|Madhur|Hemant/i.test(v.name)) ||
+        voices.find(v => v.lang === "hi-IN") ||
+        voices.find(v => v.lang === "en-IN") ||
+        voices[0];
+    }
+    if ("speechSynthesis" in window) {
+      loadBestVoice();
+      window.speechSynthesis.onvoiceschanged = loadBestVoice;
+    }
+
+    const PHONETIC_MAP = [
+      [/MPPGCL/gi, "एम पी पी जी सी एल"],
+      [/NTPC/gi, "एन टी पी सी"],
+      [/SFD/g, "एस एफ डी"],
+      [/BMD/g, "बी एम डी"],
+      [/VCRS/g, "वी सी आर एस"],
+      [/VARS/g, "वी ए आर एस"],
+      [/COP/g, "सी ओ पी"],
+      [/NPSH/g, "एन पी एस एच"],
+      [/LMTD/g, "एल एम टी डी"],
+      [/SFEE/g, "एस एफ ई ई"],
+      [/PYQ/g, "पी वाई क्यू"],
+      [/EDM/g, "ई डी एम"],
+      [/ECM/g, "ई सी एम"],
+      [/USM/g, "यू एस एम"],
+      [/PERT/g, "पर्ट"],
+      [/CPM/g, "सी पी एम"],
+      [/EOQ/g, "ई ओ क्यू"],
+      [/Rankine/gi, "रैंकिन"],
+      [/Boiler/gi, "बॉयलर"],
+      [/Turbine/gi, "टरबाइन"],
+      [/Condenser/gi, "कंडेंसर"],
+      [/Reheating/gi, "रीहीटिंग"],
+      [/Regeneration/gi, "रीजेनरेशन"],
+      [/Efficiency/gi, "एफिशिएंसी"],
+      [/Entropy/gi, "एन्ट्रॉपी"],
+      [/Enthalpy/gi, "एन्थैल्पी"],
+      [/Viscosity/gi, "विस्कोसिटी"],
+      [/Bernoulli/gi, "बर्नौली"],
+      [/Venturimeter/gi, "वेंचुरीमीटर"],
+      [/Cavitation/gi, "कैविटेशन"],
+      [/Torque/gi, "टॉर्क"],
+      [/Stress/gi, "स्ट्रेस"],
+      [/Strain/gi, "स्ट्रेन"],
+      [/Buckling/gi, "बकलिंग"],
+      [/Flywheel/gi, "फ्लाईव्हील"],
+      [/Governor/gi, "गवर्नर"],
+      [/Involute/gi, "इन्वॉल्यूट"],
+      [/Interference/gi, "इंटरफेरेंस"],
+      [/Welding/gi, "वेल्डिंग"],
+      [/Casting/gi, "कास्टिंग"],
+      [/Annealing/gi, "एनीलिंग"],
+      [/Tempering/gi, "टेम्परिंग"],
+      [/Quenching/gi, "क्वेंचिंग"],
+      [/Vernier/gi, "वर्नियर"],
+      [/Micrometer/gi, "माइक्रोमीटर"],
+      [/Sine Bar/gi, "साइन बार"],
+      [/Mock Test/gi, "मॉक टेस्ट"],
+      [/Syllabus/gi, "सिलेबस"],
+      [/Overconfidence/gi, "ओवरकॉन्फिडेंस"],
+      [/Pressure/gi, "प्रेशर"],
+      [/Reels/gi, "रील्स"],
+      [/Laminar/gi, "लेमिनार"],
+      [/Turbulent/gi, "टर्बुलेंट"],
+      [/Nozzle/gi, "नोजल"],
+      [/Throat/gi, "थ्रोट"],
+      [/Erosion/gi, "इरोजन"],
+      [/Supercritical/gi, "सुपरक्रिटिकल"],
+      [/Moderator/gi, "मॉडरेटर"],
+      [/Control Rods/gi, "कंट्रोल रॉड्स"],
+      [/η/g, "एफिशिएंसी "],
+      [/μ/g, "म्यू "],
+      [/σ/g, "सिग्मा "],
+      [/τ/g, "टाऊ "],
+      [/Δ/g, "डेल्टा "],
+      [/ω/g, "ओमेगा "],
+      [/≥/g, " ग्रेटर दैन इक्वल टू "],
+      [/≤/g, " लेस दैन इक्वल टू "],
+      [/²/g, " स्क्वायर"],
+      [/³/g, " क्यूब"]
+    ];
+
+    function cleanForHumanSpeech(raw) {
+      let txt = raw.replace(/[\u{1F300}-\u{1FAFF}]/gu, "");
+      for (const [pattern, rep] of PHONETIC_MAP) {
+        txt = txt.replace(pattern, rep);
+      }
+      return txt.replace(/—/g, ", ").replace(/\s+/g, " ").trim();
+    }
+
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById("voiceBtn");
+      btn.textContent = voiceEnabled ? "🗣️ Voice: ON" : "🗣️ Voice: OFF";
+      btn.classList.toggle("active", voiceEnabled);
+      if (voiceEnabled) speakDialogue(currentReelNum);
+      else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakDialogue(num) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      loadBestVoice();
+      const d = getReelItem(num, activeFilter);
+
+      d.dialogues.forEach((line, idx) => {
+        const cleanText = cleanForHumanSpeech(line.text);
+        const u = new SpeechSynthesisUtterance(cleanText);
+        if (preferredHindiVoice) u.voice = preferredHindiVoice;
+        u.lang = "hi-IN";
+        const charInfo = CHARACTERS[line.sp] || CHARACTERS.F1;
+        u.pitch = charInfo.pitch;
+        u.rate = 0.96 * speed;
+        u.onstart = () => {
+          videoTime = idx * 7;
+        };
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    document.getElementById("chipBar").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      activeFilter = chip.dataset.cat;
+      pinnedTopicId = null;
+      resetFeed();
+    });
+
+    function resetFeed() {
+      document.getElementById("feed").innerHTML = "";
+      totalRendered = 0;
+      videoTime = 0;
+      appendReels(8);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          currentReelNum = Number(entry.target.dataset.num);
+          videoTime = 0;
+          isPaused = false;
+          const vb = document.getElementById(`vbox-${currentReelNum}`);
+          if (vb) vb.classList.remove("paused");
+          saveHistory(currentReelNum, false);
+          if (voiceEnabled) speakDialogue(currentReelNum);
+          if (currentReelNum >= totalRendered - 3) appendReels(8);
+        }
+      });
+    }, { threshold: 0.65 });
+
+    // ==================== MULTI-CHARACTER HD STUDIO ANIMATOR ====================
+    let tick = 0;
+    function animateStudio() {
+      if (!isPaused) {
+        tick += 0.05 * speed;
+        videoTime += (1 / 60) * speed;
+        if (videoTime >= 35) videoTime = 0;
+
+        const slide = document.querySelector(`.reel[data-num="${currentReelNum}"]`);
+        if (slide) {
+          const d = getReelItem(currentReelNum, activeFilter);
+          const beatIdx = Math.min(d.dialogues.length - 1, Math.floor(videoTime / 7));
+          const activeLine = d.dialogues[beatIdx];
+          const spCode = activeLine ? activeLine.sp : "F1";
+          const emo = activeLine ? activeLine.emo : "happy";
+          const spInfo = CHARACTERS[spCode] || CHARACTERS.F1;
+
+          const prg = document.getElementById(`prg-${currentReelNum}`);
+          const clk = document.getElementById(`clk-${currentReelNum}`);
+          const cap = document.getElementById(`cap-${currentReelNum}`);
+          if (prg) prg.style.width = ((videoTime / 35) * 100) + "%";
+          if (clk) clk.textContent = `0:${String(Math.floor(videoTime)).padStart(2, "0")} / 0:35`;
+          if (cap && activeLine) {
+            cap.innerHTML = `<span style="color:${spInfo.color};">${spInfo.name}:</span> ${activeLine.text}`;
+          }
+
+          const canvas = slide.querySelector("canvas");
+          const ctx = canvas.getContext("2d");
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+          const tw = Math.floor(rect.width * dpr), th = Math.floor(rect.height * dpr);
+          if (canvas.width !== tw || canvas.height !== th) {
+            canvas.width = tw;
+            canvas.height = th;
+          }
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          const w = rect.width, h = rect.height;
+
+          const bg = ctx.createLinearGradient(0, 0, w, h);
+          bg.addColorStop(0, "#130b29");
+          bg.addColorStop(0.5, "#080e1f");
+          bg.addColorStop(1, "#061b26");
+          ctx.fillStyle = bg;
+          ctx.fillRect(0, 0, w, h);
+
+          const spotX = (spCode === "F1" || spCode === "F2") ? w * 0.14 :
+                        (spCode === "M3" || spCode === "M2") ? w * 0.34 :
+                        (spCode === "B1") ? w * 0.67 : w * 0.86;
+          const spot = ctx.createRadialGradient(spotX, h * 0.42, 4, spotX, h * 0.42, w * 0.24);
+          spot.addColorStop(0, "rgba(0, 245, 212, 0.30)");
+          spot.addColorStop(1, "transparent");
+          ctx.fillStyle = spot;
+          ctx.fillRect(0, 0, w, h);
+
+          drawHoloDiagram(ctx, w * 0.50, h * 0.38, w * 0.28, h * 0.48, slide.dataset.scene, tick);
+
+          const charSz = Math.min(w * 0.20, h * 0.38);
+          const baseY = h * 0.52;
+
+          const leftFemale = d.cat === "MP GK & Non-Tech" ? "F2" : "F1";
+          drawCharacter(ctx, w * 0.11, baseY, charSz, tick, spCode === leftFemale, spCode === leftFemale ? emo : "happy", leftFemale, w);
+
+          const innerLeft = (beatIdx % 2 === 0) ? "M3" : "M2";
+          drawCharacter(ctx, w * 0.28, baseY + 3, charSz * 0.94, tick + 1, spCode === innerLeft, spCode === innerLeft ? emo : "confused", innerLeft, w);
+
+          drawRoboJE(ctx, w * 0.72, baseY + 4, charSz * 0.90, tick, spCode === "B1");
+
+          drawCharacter(ctx, w * 0.89, baseY, charSz, tick + 2, spCode === "M1", spCode === "M1" ? emo : "confident", "M1", w);
+
+          ctx.fillStyle = "#060913";
+          ctx.fillRect(0, h * 0.72, w, h * 0.28);
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.28)";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(0, h * 0.72); ctx.lineTo(w, h * 0.72); ctx.stroke();
+
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(animateStudio);
+    }
+
+    function drawCharacter(ctx, cx, cy, sz, t, speaking, emo, role, stageW) {
+      const bounce = Math.sin(t * 1.6) * 2 + (speaking ? Math.abs(Math.sin(t * 7)) * 3.5 : 0);
+      const y = cy - bounce;
+      const blink = Math.sin(t * 0.8 + cx) > 0.96;
+
+      ctx.save();
+      const isFemale = (role === "F1" || role === "F2");
+      const isProf = (role === "M2");
+      const isBunty = (role === "M3");
+
+      if (isFemale) {
+        ctx.fillStyle = role === "F2" ? "#1e1b4b" : "#231533";
+        ctx.beginPath();
+        ctx.ellipse(cx, y - sz * 0.06, sz * 0.42, sz * 0.54, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = role === "F1" ? "#be185d" :
+                      role === "F2" ? "#059669" :
+                      isProf ? "#b45309" :
+                      isBunty ? "#6d28d9" : "#0f766e";
+      ctx.beginPath();
+      ctx.roundRect(cx - sz * 0.36, y + sz * 0.20, sz * 0.72, sz * 0.44, 14);
+      ctx.fill();
+
+      if (speaking) {
+        const handY = y + sz * 0.14 + Math.sin(t * 9) * 5;
+        ctx.fillStyle = isProf ? "#eab38a" : "#f7cfa9";
+        ctx.beginPath();
+        ctx.arc(cx + (cx < stageW * 0.5 ? sz * 0.34 : -sz * 0.34), handY, sz * 0.08, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      ctx.fillStyle = "#e8b692";
+      ctx.fillRect(cx - sz * 0.08, y + sz * 0.09, sz * 0.16, sz * 0.14);
+
+      ctx.fillStyle = isFemale ? "#ffe0c8" : "#f7cfa9";
+      ctx.beginPath();
+      ctx.ellipse(cx, y - sz * 0.10, sz * 0.26, sz * 0.31, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.fillStyle = isProf ? "#cbd5e1" : (isBunty ? "#1e1b4b" : "#111827");
+      ctx.beginPath();
+      ctx.arc(cx, y - sz * 0.18, sz * 0.28, Math.PI * 0.98, Math.PI * 2.02);
+      ctx.fill();
+
+      if (isProf) {
+        ctx.fillStyle = "#e2e8f0";
+        ctx.beginPath();
+        ctx.ellipse(cx, y + sz * 0.01, sz * 0.11, sz * 0.03, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      if (blink) {
+        ctx.strokeStyle = "#111827"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - sz * 0.15, y - sz * 0.11); ctx.lineTo(cx - sz * 0.05, y - sz * 0.11);
+        ctx.moveTo(cx + sz * 0.05, y - sz * 0.11); ctx.lineTo(cx + sz * 0.15, y - sz * 0.11);
+        ctx.stroke();
+      } else {
+        const eyeR = emo === "shocked" ? sz * 0.052 : sz * 0.038;
+        [-0.10, 0.10].forEach(ox => {
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(cx + sz * ox, y - sz * 0.11, eyeR, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(cx + sz * ox, y - sz * 0.11, eyeR * 0.58, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      if (role === "M1" || isProf) {
+        ctx.strokeStyle = isProf ? "#fde047" : "#0f172a";
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(cx - sz * 0.17, y - sz * 0.15, sz * 0.13, sz * 0.08);
+        ctx.strokeRect(cx + sz * 0.04, y - sz * 0.15, sz * 0.13, sz * 0.08);
+      }
+
+      const openAmt = speaking ? Math.abs(Math.sin(t * 10)) * (sz * 0.05) + 1.5 : 0;
+      if (openAmt > 1 || emo === "laugh" || emo === "shocked") {
+        ctx.fillStyle = isFemale ? "#e11d48" : "#991b1b";
+        ctx.beginPath();
+        ctx.ellipse(cx, y + sz * 0.05, sz * 0.065, Math.max(openAmt, sz * 0.04), 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = isFemale ? "#be123c" : "#7c2d12";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(cx, y + sz * 0.03, sz * 0.06, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+
+      if (speaking) {
+        const badge = emo === "laugh" ? "😂" : emo === "shocked" ? "😱" : emo === "confused" ? "🤔" : "💡";
+        ctx.font = "14px sans-serif";
+        ctx.fillText(badge, cx - 7, y - sz * 0.46);
+      }
+
+      ctx.restore();
+    }
+
+    function drawRoboJE(ctx, cx, cy, sz, t, speaking) {
+      const floatY = cy + Math.sin(t * 2.5) * 4;
+      ctx.save();
+      ctx.strokeStyle = "#00f5d4"; ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.moveTo(cx, floatY - sz * 0.35); ctx.lineTo(cx, floatY - sz * 0.50); ctx.stroke();
+      ctx.fillStyle = speaking ? "#ef4444" : "#00f5d4";
+      ctx.beginPath(); ctx.arc(cx, floatY - sz * 0.52, 4, 0, Math.PI * 2); ctx.fill();
+
+      ctx.fillStyle = "#1e293b";
+      ctx.strokeStyle = "#00f5d4";
+      ctx.lineWidth = 2;
+      ctx.beginPath(); ctx.roundRect(cx - sz * 0.28, floatY - sz * 0.35, sz * 0.56, sz * 0.42, 10); ctx.fill(); ctx.stroke();
+
+      ctx.fillStyle = speaking ? "#fde047" : "#00f5d4";
+      ctx.beginPath(); ctx.arc(cx - sz * 0.11, floatY - sz * 0.16, 4.5, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + sz * 0.11, floatY - sz * 0.16, 4.5, 0, Math.PI * 2); ctx.fill();
+
+      if (speaking) {
+        ctx.fillStyle = "#00f5d4";
+        ctx.fillRect(cx - sz * 0.14, floatY - sz * 0.04, sz * 0.28, 3 + Math.abs(Math.sin(t * 12)) * 4);
+      }
+      ctx.restore();
+    }
+
+    function drawHoloDiagram(ctx, cx, cy, sw, sh, scene, t) {
+      const x0 = cx - sw / 2, y0 = cy - sh / 2;
+      ctx.save();
+      ctx.fillStyle = "rgba(8, 15, 32, 0.85)";
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(x0, y0, sw, sh, 10); ctx.fill(); ctx.stroke();
+
+      if (scene === "rankine" || scene === "rac") {
+        const bw = sw * 0.62, bh = sh * 0.50;
+        const bx = cx - bw / 2, by = cy - bh / 2;
+        ctx.strokeStyle = scene === "rac" ? "#38bdf8" : "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
+        const p = (t * 0.55) % 4;
+        let px = bx, py = by;
+        if (p < 1) { px = bx + bw * p; py = by; }
+        else if (p < 2) { px = bx + bw; py = by + bh * (p - 1); }
+        else if (p < 3) { px = bx + bw * (1 - (p - 2)); py = by + bh; }
+        else { px = bx; py = by + bh * (1 - (p - 3)); }
+        ctx.fillStyle = p < 2 ? "#fb7185" : "#00f5d4";
+        ctx.beginPath(); ctx.arc(px, py, 4.5, 0, Math.PI * 2); ctx.fill();
+      } else if (scene === "piston") {
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+        ctx.strokeRect(cx - 14, cy - 26, 28, 46);
+        const off = Math.sin(t * 2.5) * 11;
+        const py = cy - 5 + off;
+        if (off < -7) { ctx.fillStyle = "rgba(244,63,94,0.65)"; ctx.fillRect(cx - 12, cy - 24, 24, py - (cy - 24)); }
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(cx - 12, py, 24, 9);
+      } else if (scene === "turbine" || scene === "hydro" || scene === "tom") {
+        drawMiniGear(ctx, cx - 14, cy, 14, 9, t, "#00f5d4");
+        drawMiniGear(ctx, cx + 13, cy, 10, 7, -t * 1.4, "#f472b6");
+      } else if (scene === "fluid") {
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(x0 + 8, cy - 18); ctx.lineTo(cx - 9, cy - 7); ctx.lineTo(cx + 9, cy - 7); ctx.lineTo(x0 + sw - 8, cy - 18);
+        ctx.moveTo(x0 + 8, cy + 18); ctx.lineTo(cx - 9, cy + 7); ctx.lineTo(cx + 9, cy + 7); ctx.lineTo(x0 + sw - 8, cy + 18);
+        ctx.stroke();
+        const fx = ((t * 38) % (sw - 18)) - (sw / 2 - 9);
+        ctx.fillStyle = Math.abs(fx) < 12 ? "#fb7185" : "#00f5d4";
+        ctx.beginPath(); ctx.arc(cx + fx, cy, 3.8, 0, Math.PI * 2); ctx.fill();
+      } else if (scene === "som") {
+        const bend = Math.sin(t * 2) * 12;
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 2.6;
+        ctx.beginPath(); ctx.moveTo(x0 + 10, cy); ctx.quadraticCurveTo(cx, cy + bend, x0 + sw - 10, cy); ctx.stroke();
+      } else {
+        for (let k = 0; k < 4; k++) {
+          const nx = x0 + 16 + k * ((sw - 32) / 3);
+          const ny = cy + Math.sin(t * 2.2 + k) * 12;
+          ctx.fillStyle = k % 2 === 0 ? "#00f5d4" : "#f472b6";
+          ctx.beginPath(); ctx.arc(nx, ny, 4.2, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawMiniGear(ctx, x, y, r, teeth, ang, col) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      ctx.strokeStyle = col; ctx.lineWidth = 1.6;
+      ctx.beginPath();
+      for (let i = 0; i < teeth * 2; i++) {
+        const rad = i % 2 === 0 ? r + 3 : r - 1.8;
+        const a = (i * Math.PI) / teeth;
+        i === 0 ? ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad) : ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath(); ctx.stroke(); ctx.restore();
+    }
+
+    // Register Offline Service Worker & PWA Install Handler
+    let deferredPrompt = null;
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+    window.addEventListener("beforeinstallprompt", (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      const ib = document.getElementById("installBtn");
+      if (ib) ib.style.display = "inline-block";
+    });
+    function triggerInstall() {
+      if (deferredPrompt) {
+        deferredPrompt.prompt();
+        deferredPrompt.userChoice.then(() => {
+          deferredPrompt = null;
+          document.getElementById("installBtn").style.display = "none";
+        });
+      }
+    }
+
+    document.getElementById("histCount").textContent = historyList.length;
+    appendReels(8);
+    animateStudio();
+  </script>
+</body>
+</html>
