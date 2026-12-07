@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#05060c" />
+  <title>MPPGCL HD AI Video Reels (Ananya & Aarav)</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; user-select: none; -webkit-tap-highlight-color: transparent; }
+    body {
+      background: #05060c;
+      color: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Devanagari", sans-serif;
+      overflow: hidden;
+      height: 100dvh;
+      width: 100vw;
+    }
+
+    /* Top Navigation Bar */
+    .top-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 60;
+      background: linear-gradient(to bottom, rgba(5,6,12,0.98) 72%, transparent);
+      padding: 8px 10px 10px;
+    }
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+    }
+    .brand {
+      font-size: 13.5px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .hd-badge {
+      background: linear-gradient(45deg, #00f5d4, #ec4899);
+      color: #fff;
+      font-size: 9px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+    }
+    .top-controls { display: flex; gap: 5px; }
+    .pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.2);
+      color: #fff;
+      padding: 4px 8px;
+      border-radius: 12px;
+      font-size: 10.5px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .pill.active { background: #00f5d4; color: #000; border-color: #00f5d4; }
+
+    .chips {
+      display: flex;
+      gap: 5px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+    .chip {
+      white-space: nowrap;
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.09);
+      color: #cbd5e1;
+      border: 1px solid transparent;
+      cursor: pointer;
+    }
+    .chip.selected {
+      background: rgba(0, 245, 212, 0.18);
+      border-color: #00f5d4;
+      color: #00f5d4;
+    }
+
+    /* Instagram Vertical Snap Feed */
+    .feed {
+      height: 100dvh;
+      width: 100vw;
+      overflow-y: scroll;
+      scroll-snap-type: y mandatory;
+      scroll-behavior: smooth;
+    }
+    .feed::-webkit-scrollbar { display: none; }
+
+    .reel {
+      position: relative;
+      height: 100dvh;
+      width: 100vw;
+      scroll-snap-align: start;
+      scroll-snap-stop: always;
+      background: #060811;
+      overflow: hidden;
+    }
+
+    /* HD Animated Character & Studio Video Frame */
+    .video-box {
+      position: absolute;
+      top: 66px;
+      left: 10px;
+      right: 10px;
+      height: 39%;
+      border-radius: 16px;
+      overflow: hidden;
+      background: #090d1c;
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 10px 28px rgba(0,0,0,0.75);
+      z-index: 10;
+    }
+    .video-box canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+    .hud-top {
+      position: absolute;
+      top: 7px; left: 9px; right: 9px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      pointer-events: none;
+    }
+    .live-tag {
+      font-size: 9.5px;
+      font-weight: 800;
+      background: rgba(0,0,0,0.68);
+      padding: 3px 8px;
+      border-radius: 8px;
+      color: #f8fafc;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    .live-dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: #ef4444;
+      animation: pulse 1s infinite;
+    }
+    @keyframes pulse { 50% { opacity: 0.25; } }
+
+    .dialogue-caption {
+      position: absolute;
+      bottom: 10px;
+      left: 8px;
+      right: 8px;
+      background: rgba(5, 8, 18, 0.86);
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.14);
+      padding: 6px 10px;
+      border-radius: 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #f8fafc;
+      pointer-events: none;
+    }
+    .sp-f { color: #f472b6; font-weight: 800; }
+    .sp-m { color: #38bdf8; font-weight: 800; }
+
+    .prog-track {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      height: 4px;
+      background: rgba(255,255,255,0.2);
+    }
+    .prog-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #ec4899, #00f5d4);
+    }
+    .paused-overlay {
+      position: absolute;
+      top: 44%; left: 50%;
+      transform: translate(-50%, -50%);
+      background: rgba(0,0,0,0.78);
+      padding: 8px 16px;
+      border-radius: 24px;
+      font-size: 13px;
+      font-weight: 800;
+      display: none;
+    }
+    .video-box.paused .paused-overlay { display: block; }
+
+    /* Bilingual Study Notes Area */
+    .notes-area {
+      position: absolute;
+      top: calc(66px + 39% + 8px);
+      bottom: 34px;
+      left: 10px;
+      right: 56px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      padding-right: 3px;
+      z-index: 15;
+    }
+    .notes-area::-webkit-scrollbar { display: none; }
+
+    .badge-row { display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
+    .b-cat { background: #7b2cbf; color: #fff; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+    .b-ep { background: rgba(0, 245, 212, 0.16); color: #00f5d4; font-size: 9.5px; font-weight: 800; padding: 2px 7px; border-radius: 5px; }
+
+    .title-txt { font-size: 15.5px; font-weight: 800; line-height: 1.3; color: #fff; }
+    .card-hi {
+      background: #101626;
+      border-left: 3px solid #38bdf8;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #f1f5f9;
+    }
+    .card-en {
+      background: #0d1220;
+      border-left: 3px solid #c084fc;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      line-height: 1.45;
+      color: #cbd5e1;
+    }
+    .card-formula {
+      background: rgba(0, 245, 212, 0.08);
+      border: 1px solid rgba(0, 245, 212, 0.25);
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #6ee7b7;
+    }
+    .card-dark {
+      background: rgba(244, 63, 94, 0.13);
+      border-left: 3px solid #fb7185;
+      padding: 7px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #fecdd3;
+    }
+    .pyq-box {
+      background: #162033;
+      border: 1px dashed #60a5fa;
+      color: #93c5fd;
+      padding: 8px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 700;
+      text-align: left;
+      cursor: pointer;
+    }
+    .pyq-ans { display: none; margin-top: 5px; color: #fde047; line-height: 1.4; }
+    .pyq-box.open .pyq-ans { display: block; }
+
+    /* Right Side Reel Action Rail */
+    .side-rail {
+      position: absolute;
+      right: 7px;
+      bottom: 46px;
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 11px;
+    }
+    .r-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; cursor: pointer; }
+    .r-circle {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.16);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 800;
+    }
+    .r-circle:active { transform: scale(0.88); }
+    .r-lbl { font-size: 9.5px; font-weight: 700; color: #cbd5e1; }
+
+    .footer-bar {
+      position: absolute;
+      bottom: 9px; left: 12px; right: 56px;
+      display: flex;
+      justify-content: space-between;
+      font-size: 10.5px;
+      color: #94a3b8;
+      z-index: 20;
+    }
+
+    .heart-pop {
+      position: absolute;
+      top: 46%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.4);
+      font-size: 76px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease-out;
+      z-index: 50;
+    }
+    .heart-pop.show { opacity: 1; transform: translate(-50%, -50%) scale(1.15); }
+
+    /* History Modal */
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.86);
+      z-index: 100;
+      display: none;
+      align-items: flex-end;
+    }
+    .modal.open { display: flex; }
+    .sheet {
+      width: 100%;
+      max-height: 82dvh;
+      background: #0f1320;
+      border-radius: 18px 18px 0 0;
+      padding: 16px;
+      overflow-y: auto;
+      border-top: 1px solid rgba(255,255,255,0.18);
+    }
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      position: sticky;
+      top: 0;
+      background: #0f1320;
+      padding-bottom: 8px;
+    }
+    .h-item {
+      background: #171d30;
+      padding: 10px;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-bar">
+    <div class="top-row">
+      <div class="brand">MPPGCL AI Studio <span class="hd-badge">HD • 1000+</span></div>
+      <div class="top-controls">
+        <button class="pill" id="voiceBtn" onclick="toggleVoice()">🗣️ Dual Voice: OFF</button>
+        <button class="pill" onclick="openHistory()">🕒 History (<span id="histCount">0</span>)</button>
+      </div>
+    </div>
+    <div class="chips" id="chipBar">
+      <div class="chip selected" data-cat="ALL">All Syllabus (1000+)</div>
+      <div class="chip" data-cat="Power Plant">Power Plant</div>
+      <div class="chip" data-cat="Thermo & RAC">Thermo & RAC</div>
+      <div class="chip" data-cat="Fluid & Hydro">Fluid & Hydro</div>
+      <div class="chip" data-cat="SOM">SOM</div>
+      <div class="chip" data-cat="TOM & DOM">TOM & DOM</div>
+      <div class="chip" data-cat="Production">Production & Metrology</div>
+      <div class="chip" data-cat="Non-Tech">MP GK & Non-Tech</div>
+    </div>
+  </div>
+
+  <div class="feed" id="feed"></div>
+
+  <div class="modal" id="histModal" onclick="if(event.target===this)closeHistory()">
+    <div class="sheet">
+      <div class="sheet-head">
+        <h3>🕒 Watch History & Saved Reels</h3>
+        <div style="display:flex;gap:6px;">
+          <button class="pill" onclick="clearHistory()">Clear</button>
+          <button class="pill" onclick="closeHistory()">Close</button>
+        </div>
+      </div>
+      <div id="histList"></div>
+    </div>
+  </div>
+
+  <!-- Load Complete MPPGCL Syllabus File -->
+  <script src="syllabus_data.js"></script>
+  <script>
+    // Fallback if syllabus_data.js wasn't uploaded alongside index.html
+    const DATA_POOL = (window.MPPGCL_SYLLABUS && window.MPPGCL_SYLLABUS.length) ? window.MPPGCL_SYLLABUS : [
+      {
+        cat: "Power Plant",
+        scene: "rankine",
+        title: "रैंकिन चक्र (Rankine Cycle)",
+        dialogues: [
+          { sp: "F", text: "Aarav, Rankine cycle ke 4 process yaad hain na—Pump, Boiler, Turbine aur Condenser!" },
+          { sp: "M", text: "Haan Ananya, aur Reheating se turbine blades moisture erosion se bachte hain!" },
+          { sp: "F", text: "Bilkul! Regeneration se feedwater preheat hota hai jisse thermal efficiency badhti hai." },
+          { sp: "M", text: "Condenser mein bhaap thandi hokar paani ban jati hai—bilkul exam ke baad hamare overconfidence ki tarah!" }
+        ],
+        hi: "Rankine Cycle में 1-2 Pump, 2-3 Boiler, 3-4 Turbine और 4-1 Condenser होता है।",
+        en: "Rankine cycle operates between boiler and condenser pressures with two isentropic and two isobaric processes.",
+        formula: "η_thermal = (Wt - Wp) / Qin",
+        dark: "कड़वा सच: Condenser में भाप ठंडी होकर वापस पानी बन जाती है—बिल्कुल एग्जाम सेंटर से निकलते ही हमारे जोश की तरह।",
+        q: "MPPGCL PYQ: Reheating से क्या बढ़ता है?",
+        a: "उत्तर: टरबाइन के निकास पर भाप का Dryness Fraction बढ़ता है।"
+      }
+    ];
+
+    const EPISODE_ANGLES = [
+      "🎬 HD CONCEPT EXPLAINER",
+      "⚠️ MPPGCL EXAM TRAP ALERT",
+      "📐 FORMULA + NUMERICAL DRILL",
+      "💀 DARK HUMOUR ROAST EDITION",
+      "⚡ 30-SEC RAPID REVISION",
+      "🎯 PYQ & INTERVIEW TWIST"
+    ];
+
+    let activeFilter = "ALL";
+    let currentReelNum = 1;
+    let totalRendered = 0;
+    let voiceEnabled = false;
+    let isPaused = false;
+    let speed = 1;
+    let videoTime = 0; // 0 to 30 sec per reel
+    let historyList = JSON.parse(localStorage.getItem("mppgcl_hd_history") || "[]");
+
+    function getReelItem(num, filter) {
+      const filtered = filter === "ALL" ? DATA_POOL : DATA_POOL.filter(x => x.cat === filter);
+      const pool = filtered.length ? filtered : DATA_POOL;
+      // Prime-step shuffle so consecutive reels cover varied syllabus units
+      const idx = ((num - 1) * 7 + Math.floor((num - 1) / pool.length)) % pool.length;
+      const base = pool[idx];
+      const angle = EPISODE_ANGLES[(num * 5) % EPISODE_ANGLES.length];
+      const round = Math.floor((num - 1) / pool.length) + 1;
+
+      return {
+        num,
+        cat: base.cat,
+        scene: base.scene,
+        angle,
+        title: `#${num} • ${base.title}${round > 1 ? " (Rev #" + round + ")" : ""}`,
+        dialogues: base.dialogues,
+        hi: base.hi,
+        en: base.en,
+        formula: base.formula,
+        dark: base.dark,
+        q: base.q,
+        a: base.a
+      };
+    }
+
+    function appendReels(batch = 8) {
+      const feed = document.getElementById("feed");
+      for (let i = 0; i < batch; i++) {
+        totalRendered++;
+        const d = getReelItem(totalRendered, activeFilter);
+        const slide = document.createElement("div");
+        slide.className = "reel";
+        slide.dataset.num = d.num;
+        slide.dataset.scene = d.scene;
+
+        slide.innerHTML = `
+          <div class="video-box" id="vbox-${d.num}" onclick="togglePlay(this)">
+            <canvas></canvas>
+            <div class="hud-top">
+              <span class="live-tag"><span class="live-dot"></span> HD STUDIO • ${d.cat}</span>
+              <span class="live-tag" style="color:#00f5d4;" id="clk-${d.num}">0:00 / 0:30</span>
+            </div>
+            <div class="paused-overlay">⏸ PAUSED (Tap to Play)</div>
+            <div class="dialogue-caption" id="cap-${d.num}">
+              <span class="sp-f">👩‍🔧 Er. Ananya:</span> ${d.dialogues[0].text}
+            </div>
+            <div class="prog-track"><div class="prog-bar" id="prg-${d.num}"></div></div>
+          </div>
+
+          <div class="heart-pop" id="hrt-${d.num}">❤️</div>
+
+          <div class="notes-area">
+            <div class="badge-row">
+              <span class="b-cat">${d.cat}</span>
+              <span class="b-ep">${d.angle}</span>
+            </div>
+            <div class="title-txt">${d.title}</div>
+
+            <div class="card-hi"><b>हिंदी में विस्तार से समझें:</b> ${d.hi}</div>
+            <div class="card-en"><b>English Exam Note:</b> ${d.en}</div>
+            <div class="card-formula">📐 ${d.formula}</div>
+            <div class="card-dark">💀 ${d.dark}</div>
+
+            <button class="pyq-box" onclick="this.classList.toggle('open')">
+              🎯 ${d.q} (उत्तर देखने के लिए टैप करें)
+              <div class="pyq-ans">✅ ${d.a}</div>
+            </button>
+          </div>
+
+          <div class="side-rail">
+            <div class="r-btn" onclick="likeReel(${d.num}, false)">
+              <div class="r-circle" id="fav-${d.num}">🤍</div>
+              <div class="r-lbl">Save</div>
+            </div>
+            <div class="r-btn" onclick="speakDialogue(${d.num})">
+              <div class="r-circle">🔊</div>
+              <div class="r-lbl">Listen</div>
+            </div>
+            <div class="r-btn" onclick="changeSpeed()">
+              <div class="r-circle spd-txt">${speed}x</div>
+              <div class="r-lbl">Speed</div>
+            </div>
+            <div class="r-btn" onclick="randomReel()">
+              <div class="r-circle">🎲</div>
+              <div class="r-lbl">Random</div>
+            </div>
+          </div>
+
+          <div class="footer-bar">
+            <span>👩‍🔧 Ananya & 👨‍🔧 Aarav • 100% Offline</span>
+            <span>Reel ${d.num} / 1000+</span>
+          </div>
+        `;
+
+        let lastTap = 0;
+        slide.addEventListener("click", (e) => {
+          if (e.target.closest("button") || e.target.closest(".side-rail")) return;
+          const now = Date.now();
+          if (now - lastTap < 270) likeReel(d.num, true);
+          lastTap = now;
+        });
+
+        feed.appendChild(slide);
+        observer.observe(slide);
+      }
+    }
+
+    function togglePlay(box) {
+      isPaused = !isPaused;
+      box.classList.toggle("paused", isPaused);
+      if (isPaused && "speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function changeSpeed() {
+      const list = [1, 1.5, 2];
+      speed = list[(list.indexOf(speed) + 1) % list.length];
+      document.querySelectorAll(".spd-txt").forEach(el => el.textContent = speed + "x");
+    }
+
+    function likeReel(num, burst) {
+      const ico = document.getElementById(`fav-${num}`);
+      if (ico) ico.textContent = ico.textContent === "🤍" ? "❤️" : "🤍";
+      if (burst) {
+        const h = document.getElementById(`hrt-${num}`);
+        if (h) { h.classList.add("show"); setTimeout(() => h.classList.remove("show"), 550); }
+      }
+      saveHistory(num, true);
+    }
+
+    function saveHistory(num, starred) {
+      const d = getReelItem(num, activeFilter);
+      const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+      historyList = historyList.filter(x => !(x.num === num && x.cat === activeFilter));
+      historyList.unshift({ num, cat: activeFilter, sub: d.cat, title: d.title, time: t, star: starred });
+      if (historyList.length > 250) historyList.pop();
+      localStorage.setItem("mppgcl_hd_history", JSON.stringify(historyList));
+      document.getElementById("histCount").textContent = historyList.length;
+    }
+
+    function openHistory() {
+      const box = document.getElementById("histList");
+      if (!historyList.length) {
+        box.innerHTML = `<p style="color:#94a3b8;font-size:13px;">अभी तक कोई वीडियो रील नहीं देखी गई है।</p>`;
+      } else {
+        box.innerHTML = historyList.map(h => `
+          <div class="h-item" onclick="jumpTo(${h.num}, '${h.cat}')">
+            <div>
+              <div style="font-size:13px;font-weight:700;">${h.star ? "❤️ " : ""}${h.title}</div>
+              <div style="font-size:11px;color:#94a3b8;margin-top:2px;">${h.sub} • ${h.time}</div>
+            </div>
+            <span style="color:#00f5d4;font-size:11px;font-weight:800;">Watch ↗</span>
+          </div>
+        `).join("");
+      }
+      document.getElementById("histModal").classList.add("open");
+    }
+
+    function closeHistory() { document.getElementById("histModal").classList.remove("open"); }
+    function clearHistory() {
+      historyList = [];
+      localStorage.setItem("mppgcl_hd_history", "[]");
+      document.getElementById("histCount").textContent = "0";
+      openHistory();
+    }
+
+    function jumpTo(target, filterCat) {
+      closeHistory();
+      if (filterCat && filterCat !== activeFilter) {
+        activeFilter = filterCat;
+        document.querySelectorAll(".chip").forEach(c => c.classList.toggle("selected", c.dataset.cat === activeFilter));
+        resetFeed();
+      }
+      while (totalRendered < target) appendReels(10);
+      const el = document.querySelector(`.reel[data-num="${target}"]`);
+      if (el) el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function randomReel() {
+      jumpTo(Math.floor(Math.random() * 1000) + 1, activeFilter);
+    }
+
+    // Dual Character AI Voiceover (Female High Pitch + Male Deep Pitch in Hindi)
+    function toggleVoice() {
+      voiceEnabled = !voiceEnabled;
+      const btn = document.getElementById("voiceBtn");
+      btn.textContent = voiceEnabled ? "🗣️ Dual Voice: ON" : "🗣️ Dual Voice: OFF";
+      btn.classList.toggle("active", voiceEnabled);
+      if (voiceEnabled) speakDialogue(currentReelNum);
+      else if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    }
+
+    function speakDialogue(num) {
+      if (!("speechSynthesis" in window)) return;
+      window.speechSynthesis.cancel();
+      const d = getReelItem(num, activeFilter);
+      d.dialogues.forEach((line, idx) => {
+        const u = new SpeechSynthesisUtterance(line.text);
+        u.lang = "hi-IN";
+        u.rate = speed;
+        // Female speaker (Ananya) = higher pitch; Male speaker (Aarav) = deeper pitch
+        u.pitch = line.sp === "F" ? 1.22 : 0.85;
+        u.onstart = () => {
+          videoTime = idx * 7.5;
+        };
+        window.speechSynthesis.speak(u);
+      });
+    }
+
+    document.getElementById("chipBar").addEventListener("click", (e) => {
+      const chip = e.target.closest(".chip");
+      if (!chip) return;
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("selected"));
+      chip.classList.add("selected");
+      activeFilter = chip.dataset.cat;
+      resetFeed();
+    });
+
+    function resetFeed() {
+      document.getElementById("feed").innerHTML = "";
+      totalRendered = 0;
+      videoTime = 0;
+      appendReels(8);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          currentReelNum = Number(entry.target.dataset.num);
+          videoTime = 0;
+          isPaused = false;
+          const vb = document.getElementById(`vbox-${currentReelNum}`);
+          if (vb) vb.classList.remove("paused");
+          saveHistory(currentReelNum, false);
+          if (voiceEnabled) speakDialogue(currentReelNum);
+          if (currentReelNum >= totalRendered - 3) appendReels(8);
+        }
+      });
+    }, { threshold: 0.65 });
+
+    // ==================== HD STUDIO CHARACTER & DIAGRAM RENDERER ====================
+    let animTick = 0;
+    function renderHDStudio() {
+      if (!isPaused) {
+        animTick += 0.05 * speed;
+        videoTime += (1 / 60) * speed;
+        if (videoTime >= 30) videoTime = 0;
+
+        const slide = document.querySelector(`.reel[data-num="${currentReelNum}"]`);
+        if (slide) {
+          const d = getReelItem(currentReelNum, activeFilter);
+          const beatIdx = Math.min(3, Math.floor(videoTime / 7.5));
+          const activeLine = d.dialogues[beatIdx];
+
+          // Update HUD clock, progress bar & live subtitle
+          const prg = document.getElementById(`prg-${currentReelNum}`);
+          const clk = document.getElementById(`clk-${currentReelNum}`);
+          const cap = document.getElementById(`cap-${currentReelNum}`);
+          if (prg) prg.style.width = ((videoTime / 30) * 100) + "%";
+          if (clk) clk.textContent = `0:${String(Math.floor(videoTime)).padStart(2, "0")} / 0:30`;
+          if (cap && activeLine) {
+            const prefix = activeLine.sp === "F"
+              ? `<span class="sp-f">👩‍🔧 Er. Ananya:</span> `
+              : `<span class="sp-m">👨‍🔧 Er. Aarav:</span> `;
+            cap.innerHTML = prefix + activeLine.text;
+          }
+
+          // Retina HD Canvas Setup
+          const canvas = slide.querySelector("canvas");
+          const ctx = canvas.getContext("2d");
+          const rect = canvas.getBoundingClientRect();
+          const dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+          const targetW = Math.floor(rect.width * dpr);
+          const targetH = Math.floor(rect.height * dpr);
+          if (canvas.width !== targetW || canvas.height !== targetH) {
+            canvas.width = targetW;
+            canvas.height = targetH;
+          }
+          ctx.save();
+          ctx.scale(dpr, dpr);
+          const w = rect.width, h = rect.height;
+
+          // 1. Cinematic Studio Background Gradient + Rim Lights
+          const bgGrad = ctx.createLinearGradient(0, 0, w, h);
+          bgGrad.addColorStop(0, "#110a24");
+          bgGrad.addColorStop(0.5, "#090f20");
+          bgGrad.addColorStop(1, "#071a26");
+          ctx.fillStyle = bgGrad;
+          ctx.fillRect(0, 0, w, h);
+
+          // Left Pink Rim Glow (Ananya) & Right Cyan Rim Glow (Aarav)
+          const fSpeaking = activeLine && activeLine.sp === "F";
+          const mSpeaking = activeLine && activeLine.sp === "M";
+
+          const leftGlow = ctx.createRadialGradient(w * 0.16, h * 0.45, 5, w * 0.16, h * 0.45, w * 0.28);
+          leftGlow.addColorStop(0, fSpeaking ? "rgba(236, 72, 153, 0.38)" : "rgba(236, 72, 153, 0.14)");
+          leftGlow.addColorStop(1, "transparent");
+          ctx.fillStyle = leftGlow;
+          ctx.fillRect(0, 0, w, h);
+
+          const rightGlow = ctx.createRadialGradient(w * 0.84, h * 0.45, 5, w * 0.84, h * 0.45, w * 0.28);
+          rightGlow.addColorStop(0, mSpeaking ? "rgba(0, 245, 212, 0.36)" : "rgba(56, 189, 248, 0.14)");
+          rightGlow.addColorStop(1, "transparent");
+          ctx.fillStyle = rightGlow;
+          ctx.fillRect(0, 0, w, h);
+
+          // 2. Center Holographic Mechanical Diagram Screen
+          drawHoloScreen(ctx, w * 0.5, h * 0.44, w * 0.38, h * 0.54, slide.dataset.scene, animTick);
+
+          // 3. Left Character: Beautiful Female Engineer (Er. Ananya)
+          drawFemaleHost(ctx, w * 0.17, h * 0.55, Math.min(w, h) * 0.42, animTick, fSpeaking);
+
+          // 4. Right Character: Handsome Male Engineer (Er. Aarav)
+          drawMaleHost(ctx, w * 0.83, h * 0.55, Math.min(w, h) * 0.42, animTick, mSpeaking);
+
+          // 5. Studio Desk Bar
+          ctx.fillStyle = "#060913";
+          ctx.fillRect(0, h * 0.78, w, h * 0.22);
+          ctx.strokeStyle = "rgba(56, 189, 248, 0.25)";
+          ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(0, h * 0.78); ctx.lineTo(w, h * 0.78); ctx.stroke();
+
+          ctx.restore();
+        }
+      }
+      requestAnimationFrame(renderHDStudio);
+    }
+
+    function drawFemaleHost(ctx, cx, cy, sz, t, speaking) {
+      const bob = Math.sin(t * 1.4) * 2.2 + (speaking ? Math.sin(t * 6) * 1.2 : 0);
+      const y = cy + bob;
+      const blink = Math.sin(t * 0.7) > 0.96;
+
+      ctx.save();
+      // Long Silky Back Hair
+      ctx.fillStyle = "#1b1429";
+      ctx.beginPath();
+      ctx.ellipse(cx, y - sz * 0.08, sz * 0.44, sz * 0.56, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Stylish Blazer / Top
+      const coatGrad = ctx.createLinearGradient(cx - sz * 0.4, y, cx + sz * 0.4, y + sz * 0.5);
+      coatGrad.addColorStop(0, "#be185d");
+      coatGrad.addColorStop(1, "#831843");
+      ctx.fillStyle = coatGrad;
+      ctx.beginPath();
+      ctx.roundRect(cx - sz * 0.38, y + sz * 0.22, sz * 0.76, sz * 0.45, 16);
+      ctx.fill();
+
+      // Neck
+      ctx.fillStyle = "#f5c6a5";
+      ctx.fillRect(cx - sz * 0.09, y + sz * 0.1, sz * 0.18, sz * 0.16);
+
+      // Face Oval
+      const skinGrad = ctx.createRadialGradient(cx - 4, y - sz * 0.14, 4, cx, y - sz * 0.1, sz * 0.32);
+      skinGrad.addColorStop(0, "#ffe0c8");
+      skinGrad.addColorStop(1, "#eab492");
+      ctx.fillStyle = skinGrad;
+      ctx.beginPath();
+      ctx.ellipse(cx, y - sz * 0.1, sz * 0.27, sz * 0.33, 0, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Soft Cheek Blush
+      ctx.fillStyle = "rgba(244, 63, 94, 0.22)";
+      ctx.beginPath(); ctx.arc(cx - sz * 0.14, y - sz * 0.04, sz * 0.06, 0, Math.PI * 2); ctx.fill();
+      ctx.beginPath(); ctx.arc(cx + sz * 0.14, y - sz * 0.04, sz * 0.06, 0, Math.PI * 2); ctx.fill();
+
+      // Front Hair Bangs & Side Locks
+      ctx.fillStyle = "#261c38";
+      ctx.beginPath();
+      ctx.arc(cx, y - sz * 0.16, sz * 0.29, Math.PI * 1.02, Math.PI * 1.98);
+      ctx.fill();
+      // Left & Right Framing Hair Strands
+      ctx.beginPath();
+      ctx.ellipse(cx - sz * 0.27, y - sz * 0.02, sz * 0.07, sz * 0.28, 0.15, 0, Math.PI * 2);
+      ctx.ellipse(cx + sz * 0.27, y - sz * 0.02, sz * 0.07, sz * 0.28, -0.15, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Eyebrows
+      const browLift = speaking ? -2 : 0;
+      ctx.strokeStyle = "#1e162b";
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(cx - sz * 0.17, y - sz * 0.18 + browLift);
+      ctx.quadraticCurveTo(cx - sz * 0.11, y - sz * 0.21 + browLift, cx - sz * 0.05, y - sz * 0.18 + browLift);
+      ctx.moveTo(cx + sz * 0.05, y - sz * 0.18 + browLift);
+      ctx.quadraticCurveTo(cx + sz * 0.11, y - sz * 0.21 + browLift, cx + sz * 0.17, y - sz * 0.18 + browLift);
+      ctx.stroke();
+
+      // Eyes (Blinking + Sparkle)
+      if (blink) {
+        ctx.strokeStyle = "#1e162b"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - sz * 0.16, y - sz * 0.11); ctx.lineTo(cx - sz * 0.06, y - sz * 0.11);
+        ctx.moveTo(cx + sz * 0.06, y - sz * 0.11); ctx.lineTo(cx + sz * 0.16, y - sz * 0.11);
+        ctx.stroke();
+      } else {
+        [-0.11, 0.11].forEach(ox => {
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.ellipse(cx + sz * ox, y - sz * 0.11, sz * 0.05, sz * 0.036, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#1e1b4b";
+          ctx.beginPath(); ctx.arc(cx + sz * ox, y - sz * 0.11, sz * 0.028, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.arc(cx + sz * ox - 1.5, y - sz * 0.12, 1.3, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+
+      // Animated Lips / Speaking Mouth
+      const mouthOpen = speaking ? Math.abs(Math.sin(t * 9)) * (sz * 0.055) + 1.5 : 0;
+      ctx.fillStyle = "#e11d48";
+      if (mouthOpen > 1) {
+        ctx.beginPath();
+        ctx.ellipse(cx, y + sz * 0.04, sz * 0.065, mouthOpen, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = "#be123c"; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(cx, y + sz * 0.02, sz * 0.065, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+
+      // Studio Mic + Active Sound Visualizer
+      drawStudioMic(ctx, cx + sz * 0.22, y + sz * 0.28, "#f472b6", speaking, t);
+      ctx.restore();
+    }
+
+    function drawMaleHost(ctx, cx, cy, sz, t, speaking) {
+      const bob = Math.cos(t * 1.4) * 2.2 + (speaking ? Math.sin(t * 6) * 1.2 : 0);
+      const y = cy + bob;
+      const blink = Math.cos(t * 0.65) > 0.96;
+
+      ctx.save();
+      // Smart Dark Jacket
+      const jGrad = ctx.createLinearGradient(cx - sz * 0.4, y, cx + sz * 0.4, y + sz * 0.5);
+      jGrad.addColorStop(0, "#0f766e");
+      jGrad.addColorStop(1, "#1e293b");
+      ctx.fillStyle = jGrad;
+      ctx.beginPath();
+      ctx.roundRect(cx - sz * 0.4, y + sz * 0.21, sz * 0.8, sz * 0.46, 15);
+      ctx.fill();
+
+      // Neck
+      ctx.fillStyle = "#e5b28c";
+      ctx.fillRect(cx - sz * 0.1, y + sz * 0.09, sz * 0.2, sz * 0.16);
+
+      // Clean-Shaven Sharp Face
+      const fGrad = ctx.createRadialGradient(cx - 4, y - sz * 0.14, 4, cx, y - sz * 0.1, sz * 0.33);
+      fGrad.addColorStop(0, "#f7cfa9");
+      fGrad.addColorStop(1, "#d99f73");
+      ctx.fillStyle = fGrad;
+      ctx.beginPath();
+      ctx.roundRect(cx - sz * 0.26, y - sz * 0.4, sz * 0.52, sz * 0.56, 22);
+      ctx.fill();
+
+      // Neat Textured Wavy Hair
+      ctx.fillStyle = "#111827";
+      ctx.beginPath();
+      ctx.arc(cx, y - sz * 0.22, sz * 0.29, Math.PI * 0.95, Math.PI * 2.05);
+      ctx.fill();
+
+      // Eyebrows
+      ctx.strokeStyle = "#111827"; ctx.lineWidth = 2.3;
+      ctx.beginPath();
+      ctx.moveTo(cx - sz * 0.17, y - sz * 0.18); ctx.lineTo(cx - sz * 0.05, y - sz * 0.17);
+      ctx.moveTo(cx + sz * 0.05, y - sz * 0.17); ctx.lineTo(cx + sz * 0.17, y - sz * 0.18);
+      ctx.stroke();
+
+      // Eyes + Stylish Square Frames
+      if (blink) {
+        ctx.strokeStyle = "#111827"; ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx - sz * 0.16, y - sz * 0.11); ctx.lineTo(cx - sz * 0.06, y - sz * 0.11);
+        ctx.moveTo(cx + sz * 0.06, y - sz * 0.11); ctx.lineTo(cx + sz * 0.16, y - sz * 0.11);
+        ctx.stroke();
+      } else {
+        [-0.11, 0.11].forEach(ox => {
+          ctx.fillStyle = "#fff";
+          ctx.beginPath(); ctx.ellipse(cx + sz * ox, y - sz * 0.11, sz * 0.048, sz * 0.034, 0, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = "#0f172a";
+          ctx.beginPath(); ctx.arc(cx + sz * ox, y - sz * 0.11, sz * 0.026, 0, Math.PI * 2); ctx.fill();
+        });
+      }
+      // Glasses Frame
+      ctx.strokeStyle = "#0f172a"; ctx.lineWidth = 1.6;
+      ctx.strokeRect(cx - sz * 0.18, y - sz * 0.15, sz * 0.14, sz * 0.085);
+      ctx.strokeRect(cx + sz * 0.04, y - sz * 0.15, sz * 0.14, sz * 0.085);
+      ctx.beginPath(); ctx.moveTo(cx - sz * 0.04, y - sz * 0.11); ctx.lineTo(cx + sz * 0.04, y - sz * 0.11); ctx.stroke();
+
+      // Animated Mouth
+      const mouthOpen = speaking ? Math.abs(Math.cos(t * 8.5)) * (sz * 0.055) + 1.5 : 0;
+      if (mouthOpen > 1) {
+        ctx.fillStyle = "#991b1b";
+        ctx.beginPath();
+        ctx.ellipse(cx, y + sz * 0.05, sz * 0.07, mouthOpen, 0, 0, Math.PI * 2);
+        ctx.fill();
+      } else {
+        ctx.strokeStyle = "#7c2d12"; ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.arc(cx, y + sz * 0.03, sz * 0.065, 0.15 * Math.PI, 0.85 * Math.PI);
+        ctx.stroke();
+      }
+
+      // Studio Mic
+      drawStudioMic(ctx, cx - sz * 0.22, y + sz * 0.28, "#00f5d4", speaking, t);
+      ctx.restore();
+    }
+
+    function drawStudioMic(ctx, x, y, ringCol, active, t) {
+      ctx.fillStyle = "#1e293b";
+      ctx.beginPath(); ctx.roundRect(x - 6, y - 12, 12, 20, 6); ctx.fill();
+      ctx.strokeStyle = active ? ringCol : "#475569";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      if (active) {
+        for (let b = -1; b <= 1; b++) {
+          const bh = 4 + Math.abs(Math.sin(t * 10 + b)) * 9;
+          ctx.fillStyle = ringCol;
+          ctx.fillRect(x + b * 5 - 1.5, y - 20 - bh, 3, bh);
+        }
+      }
+    }
+
+    function drawHoloScreen(ctx, cx, cy, sw, sh, scene, t) {
+      const x0 = cx - sw / 2, y0 = cy - sh / 2;
+      ctx.save();
+      ctx.fillStyle = "rgba(10, 18, 36, 0.82)";
+      ctx.strokeStyle = "rgba(56, 189, 248, 0.45)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.roundRect(x0, y0, sw, sh, 10); ctx.fill(); ctx.stroke();
+
+      if (scene === "rankine" || scene === "rac") {
+        const bw = sw * 0.62, bh = sh * 0.52;
+        const bx = cx - bw / 2, by = cy - bh / 2;
+        ctx.strokeStyle = scene === "rac" ? "#38bdf8" : "#f59e0b";
+        ctx.lineWidth = 2;
+        ctx.strokeRect(bx, by, bw, bh);
+        const p = (t * 0.5) % 4;
+        let px = bx, py = by;
+        if (p < 1) { px = bx + bw * p; py = by; }
+        else if (p < 2) { px = bx + bw; py = by + bh * (p - 1); }
+        else if (p < 3) { px = bx + bw * (1 - (p - 2)); py = by + bh; }
+        else { px = bx; py = by + bh * (1 - (p - 3)); }
+        ctx.fillStyle = p < 2 ? "#fb7185" : "#00f5d4";
+        ctx.beginPath(); ctx.arc(px, py, 5, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = "#e2e8f0"; ctx.font = "bold 9px sans-serif";
+        ctx.fillText(scene === "rac" ? "VCRS CYCLE" : "RANKINE", cx - 22, by - 5);
+      } else if (scene === "piston") {
+        ctx.strokeStyle = "#94a3b8"; ctx.lineWidth = 2;
+        ctx.strokeRect(cx - 18, cy - 32, 36, 56);
+        const off = Math.sin(t * 2.5) * 13;
+        const py = cy - 6 + off;
+        if (off < -8) { ctx.fillStyle = "rgba(244,63,94,0.6)"; ctx.fillRect(cx - 16, cy - 30, 32, py - (cy - 30)); }
+        ctx.fillStyle = "#00f5d4"; ctx.fillRect(cx - 16, py, 32, 11);
+      } else if (scene === "turbine" || scene === "hydro" || scene === "tom") {
+        drawMiniGear(ctx, cx - 18, cy, 18, 10, t, "#00f5d4");
+        drawMiniGear(ctx, cx + 16, cy, 13, 7, -t * 1.4, "#f472b6");
+      } else if (scene === "fluid") {
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(x0 + 10, cy - 22); ctx.lineTo(cx - 12, cy - 9); ctx.lineTo(cx + 12, cy - 9); ctx.lineTo(x0 + sw - 10, cy - 22);
+        ctx.moveTo(x0 + 10, cy + 22); ctx.lineTo(cx - 12, cy + 9); ctx.lineTo(cx + 12, cy + 9); ctx.lineTo(x0 + sw - 10, cy + 22);
+        ctx.stroke();
+        const fx = ((t * 45) % (sw - 24)) - (sw / 2 - 12);
+        ctx.fillStyle = Math.abs(fx) < 15 ? "#fb7185" : "#00f5d4";
+        ctx.beginPath(); ctx.arc(cx + fx, cy, 4, 0, Math.PI * 2); ctx.fill();
+      } else if (scene === "som") {
+        const bend = Math.sin(t * 2) * 14;
+        ctx.strokeStyle = "#38bdf8"; ctx.lineWidth = 3;
+        ctx.beginPath(); ctx.moveTo(x0 + 14, cy); ctx.quadraticCurveTo(cx, cy + bend, x0 + sw - 14, cy); ctx.stroke();
+      } else {
+        // Boiler / Production / MP GK Pulsing Nodes
+        for (let k = 0; k < 4; k++) {
+          const nx = x0 + 22 + k * ((sw - 44) / 3);
+          const ny = cy + Math.sin(t * 2 + k) * 14;
+          ctx.fillStyle = k % 2 === 0 ? "#00f5d4" : "#f472b6";
+          ctx.beginPath(); ctx.arc(nx, ny, 5, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+      ctx.restore();
+    }
+
+    function drawMiniGear(ctx, x, y, r, teeth, ang, col) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      ctx.strokeStyle = col; ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      for (let i = 0; i < teeth * 2; i++) {
+        const rad = i % 2 === 0 ? r + 3.5 : r - 2;
+        const a = (i * Math.PI) / teeth;
+        i === 0 ? ctx.moveTo(Math.cos(a) * rad, Math.sin(a) * rad) : ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad);
+      }
+      ctx.closePath(); ctx.stroke(); ctx.restore();
+    }
+
+    document.getElementById("histCount").textContent = historyList.length;
+    appendReels(8);
+    renderHDStudio();
+  </script>
+</body>
+</html>
